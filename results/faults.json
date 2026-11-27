@@ -1,0 +1,122 @@
+[
+  {
+    "p_fail": 0.0,
+    "pipeline": "R0",
+    "success": 0.33111111111111113,
+    "error_rate": 0.0,
+    "degraded_rate": 0.0,
+    "p95_ms": 1473.7673694772593,
+    "embedder_calls": 900,
+    "embedder_faults": 0,
+    "expander_calls": 0,
+    "reranker_calls": 0
+  },
+  {
+    "p_fail": 0.0,
+    "pipeline": "R7",
+    "success": 0.8277777777777777,
+    "error_rate": 0.0,
+    "degraded_rate": 0.0,
+    "p95_ms": 2674.0527881990656,
+    "embedder_calls": 1524,
+    "embedder_faults": 0,
+    "expander_calls": 699,
+    "reranker_calls": 699
+  },
+  {
+    "p_fail": 0.1,
+    "pipeline": "R0",
+    "success": 0.3022222222222222,
+    "error_rate": 0.09888888888888889,
+    "degraded_rate": 0.0,
+    "p95_ms": 1456.359005797403,
+    "embedder_calls": 900,
+    "embedder_faults": 89,
+    "expander_calls": 0,
+    "reranker_calls": 0
+  },
+  {
+    "p_fail": 0.1,
+    "pipeline": "R7",
+    "success": 0.8266666666666667,
+    "error_rate": 0.0,
+    "degraded_rate": 0.2611111111111111,
+    "p95_ms": 2661.3120825074084,
+    "embedder_calls": 1524,
+    "embedder_faults": 142,
+    "expander_calls": 699,
+    "reranker_calls": 699
+  },
+  {
+    "p_fail": 0.3,
+    "pipeline": "R0",
+    "success": 0.24333333333333335,
+    "error_rate": 0.2811111111111111,
+    "degraded_rate": 0.0,
+    "p95_ms": 1413.8860442038865,
+    "embedder_calls": 900,
+    "embedder_faults": 253,
+    "expander_calls": 0,
+    "reranker_calls": 0
+  },
+  {
+    "p_fail": 0.3,
+    "pipeline": "R7",
+    "success": 0.81,
+    "error_rate": 0.0,
+    "degraded_rate": 0.7744444444444445,
+    "p95_ms": 2286.2835003241266,
+    "embedder_calls": 690,
+    "embedder_faults": 207,
+    "expander_calls": 155,
+    "reranker_calls": 248
+  },
+  {
+    "p_fail": 0.5,
+    "pipeline": "R0",
+    "success": 0.18777777777777777,
+    "error_rate": 0.47,
+    "degraded_rate": 0.0,
+    "p95_ms": 1294.0730751556982,
+    "embedder_calls": 900,
+    "embedder_faults": 423,
+    "expander_calls": 0,
+    "reranker_calls": 0
+  },
+  {
+    "p_fail": 0.5,
+    "pipeline": "R7",
+    "success": 0.8077777777777778,
+    "error_rate": 0.0,
+    "degraded_rate": 0.9144444444444444,
+    "p95_ms": 1954.4947842811523,
+    "embedder_calls": 28,
+    "embedder_faults": 17,
+    "expander_calls": 23,
+    "reranker_calls": 182
+  },
+  {
+    "p_fail": 1.0,
+    "pipeline": "R0",
+    "success": 0.0,
+    "error_rate": 1.0,
+    "degraded_rate": 0.0,
+    "p95_ms": 106.08223625884935,
+    "embedder_calls": 900,
+    "embedder_faults": 900,
+    "expander_calls": 0,
+    "reranker_calls": 0
+  },
+  {
+    "p_fail": 1.0,
+    "pipeline": "R7",
+    "success": 0.8011111111111111,
+    "error_rate": 0.0,
+    "degraded_rate": 0.9166666666666666,
+    "p95_ms": 1343.1196350904124,
+    "embedder_calls": 5,
+    "embedder_faults": 5,
+    "expander_calls": 5,
+    "reranker_calls": 5
+  }
+]

@@ -1,0 +1,41 @@
+# Prometheus alerting rules (Grafana-managed alerts can import the same expressions).
+# Cloud Run: scrape /metrics with the Google Managed Prometheus sidecar, or mirror these as Cloud Monitoring alert policies
+# on the structured log fields (severity, outcome, total_ms) which are emitted on every query.
+groups:
+- name: kassist
+  rules:
+  - alert: KassistHighErrorRate
+    expr: sum(rate(ka_queries_total{outcome="error"}[5m])) / sum(rate(ka_queries_total[5m])) > 0.02
+    for: 5m
+    labels: { severity: page }
+    annotations: { summary: ">2% of queries fail internally", runbook: "docs/runbook.md#high-error-rate" }
+  - alert: KassistP95LatencyHigh
+    expr: histogram_quantile(0.95, sum by (le) (rate(ka_query_latency_ms_bucket[5m]))) > 4000
+    for: 10m
+    labels: { severity: page }
+    annotations: { summary: "p95 query latency > 4s", runbook: "docs/runbook.md#latency" }
+  - alert: KassistAbstainSpike
+    expr: sum(rate(ka_queries_total{outcome="abstained"}[15m])) / sum(rate(ka_queries_total[15m])) > 0.40
+    for: 15m
+    labels: { severity: ticket }
+    annotations: { summary: "abstain ratio > 40% (offline eval baseline is ~33%)", runbook: "docs/runbook.md#abstain-spike" }
+  - alert: KassistDependencyDegraded
+    expr: sum by (stage) (rate(ka_stage_failures_total[5m])) > 0.1
+    for: 5m
+    labels: { severity: ticket }
+    annotations: { summary: "stage {{ $labels.stage }} is failing; serving in degraded mode", runbook: "docs/runbook.md#dependency-degraded" }
+  - alert: KassistBreakerOpen
+    expr: sum by (stage) (rate(ka_stage_skipped_total[5m])) > 0
+    for: 10m
+    labels: { severity: ticket }
+    annotations: { summary: "circuit breaker open for {{ $labels.stage }} for 10m", runbook: "docs/runbook.md#dependency-degraded" }
+  - alert: KassistFallbackFailing
+    expr: sum(rate(ka_fallback_total{outcome="failed"}[15m])) / sum(rate(ka_fallback_total[15m])) > 0.9
+    for: 30m
+    labels: { severity: ticket }
+    annotations: { summary: "fallback route almost never recovers answers; index or corpus drift?", runbook: "docs/runbook.md#abstain-spike" }
+  - alert: KassistNoTraffic
+    expr: sum(rate(ka_mcp_requests_total[10m])) == 0
+    for: 30m
+    labels: { severity: ticket }
+    annotations: { summary: "no MCP traffic for 30m" }

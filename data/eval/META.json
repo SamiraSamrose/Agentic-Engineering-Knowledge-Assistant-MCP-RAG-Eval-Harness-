@@ -1,0 +1,7 @@
+{
+  "docs": 3000,
+  "services": 600,
+  "words": 485872,
+  "corpus_sha256": "cb2a5d219bc9e31a63568fb6726428946c3460a66aa84b65ad5048ade055f4e8",
+  "eval_rows": 1200
+}

@@ -1,0 +1,9 @@
+numpy>=1.26
+scipy>=1.11
+fastapi>=0.110
+uvicorn[standard]>=0.29
+google-genai>=1.0
+google-cloud-firestore>=2.16
+langgraph>=0.2
+langchain-core>=0.3
+faiss-cpu>=1.8

@@ -282,8 +282,3 @@ query **failure rate 66.9% → 17.2% (−74% relative; +49.7 pt success, paired-
 80.1% of queries with 0% errors (naive baseline: 0%). Modelled p95 latency: the always-on agentic pipeline costs +84% over baseline; entity-routed
 adaptive execution (R8) brings p95 to 1,435 ms (−47% vs always-on, −2.6% vs baseline) at −0.9 pt success. The residual 17% of failures is the
 held-out paraphrase category that needs an LLM.
-
-**What I would do next.** (1) Deploy and replace modelled latency/quality with measured Gemini numbers and a real corpus (run `judge_agreement.py`
-first); (2) add recency/supersession handling and sentence-level verification to close the boilerplate-mimic failure mode; (3) harden against prompt
-injection before indexing untrusted text; (4) swap the hand-rolled protocol layer for the official MCP SDK and add authenticated multi-tenant
-corpora; (5) replace the glossary with a learned or LLM-generated query-expansion layer and evaluate it on the `hard` split.
